@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source_id=$1
+source_dir=$1
 days=${2:-14} 
 # Running ./cleanup.sh /var/log 30 sets days to 30.   
 # Running ./cleanup.sh /var/log (omitting the 2nd argument) sets days to 14.
@@ -17,6 +17,6 @@ fi
 
 if [ ! -d "$source_dir" ]; then 
 
-    echo "ERROR:: $source_dir does not exists"
+    echo -e "ERROR:: $source_dir does not exists"
  
  fi
