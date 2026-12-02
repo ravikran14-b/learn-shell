@@ -15,7 +15,7 @@ if [ -z "$source_dir" ]; then
     usage
 fi
 
-if [ ! -d "$source_dir" ]; then 
+if [ -d "$source_dir" ]; then 
 
     echo -e "ERROR:: $source_dir does not exists"
  
