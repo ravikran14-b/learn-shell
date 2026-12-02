@@ -6,7 +6,7 @@ days=${2:-14}
 # Running ./cleanup.sh /var/log (omitting the 2nd argument) sets days to 14.
 
 usage(){
-    echo -0 "USAGE:: $0 [SOURCE_DIR] [days(Optional, default to 14 days)]"
+    echo -e "USAGE:: $0 [SOURCE_DIR] [days(Optional, default to 14 days)]"
     exit 1
 }
 
@@ -15,8 +15,11 @@ if [ -z "$source_dir" ]; then
     usage
 fi
 
-if [ -d "$source_dir" ]; then 
+if [ ! -d "$source_dir" ]; then 
+# -d shows if there is an empty dir or not
+# ! states false statement
+# if we write only -d out put will be empty
 
-    echo -e "ERROR:: $source_dir does not exists"
- 
+    echo "ERROR:: $source_dir does not exists"
+    
  fi
