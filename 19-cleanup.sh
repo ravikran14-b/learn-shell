@@ -40,6 +40,8 @@ while IFS= read -r line
 do 
 
 echo "File is going to be deleted: $line"
+remove -f $line
+echo "File deleted: $line"
 
 done <<< "$files_to_delete"
 
