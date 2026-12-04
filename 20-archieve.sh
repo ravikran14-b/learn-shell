@@ -24,14 +24,15 @@ fi
 if [ ! -d "$source_dir" ]; then
 
  echo " Source directory: $source_dir does not exists"
-
+ exit 1
 fi
 
 
 if [ ! -d "$dest_dir" ]; then
 
  echo " Destination directory: $dest_dir does not exists"
-
+ exit 1
+ 
 fi
 
 echo "Scanning Files older than $days days in $source_dir"
