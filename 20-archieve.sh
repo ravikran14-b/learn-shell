@@ -35,7 +35,7 @@ if [ ! -d "$dest_dir" ]; then
 fi
 
 echo "Scanning Files older than $days days in $source_dir"
-files_to_archieved=$(find "$source_dir" -name "*.log" -type f -mtime +"$days")
+files_to_archieve=$(find "$source_dir" -name "*.log" -type f -mtime +"$days")
 
 if [ -z "$files_to_delete" ]; then 
 # -z VARIABLE EMPTY (if no file found older than $days)
@@ -68,7 +68,7 @@ do
     rm -f $line
     echo "File deleted: $line"
 
-done <<< "$files_to_delete"
+done <<< "$files_to_archieve"
 
 fi
 
