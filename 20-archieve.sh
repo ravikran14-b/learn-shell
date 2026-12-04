@@ -36,7 +36,7 @@ if [ ! -d "$dest_dir" ]; then
 fi
 
 echo "Scanning files older than $days days in $source_dir"
-files_to_archive=$(find $source_dir -name "*.log" -type f -mtime +$days)
+files_to_archieve=$(find $source_dir -name "*.log" -type f -mtime +$days)
 
 if [ -z "$files_to_archieve" ]; then 
 # -z VARIABLE EMPTY (if no file found older than $days)
