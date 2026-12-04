@@ -33,3 +33,15 @@ if [ ! -d "$dest_dir" ]; then
  echo " Destination directory: $dest_dir does not exists"
 
 fi
+
+echo "Scanning Files older than $days days in $source_dir"
+files_to_delete=$(find "$source_dir" -name "*.log" -type f -mtime +"$days")
+
+if [ -z "$files_to_delete" ]; then 
+# -z VARIABLE EMPTY (if no file found older than $days)
+
+echo "No log files found older than $days"
+exit 0
+#if files not there or there as it is success.. so exiting 0
+
+fi
