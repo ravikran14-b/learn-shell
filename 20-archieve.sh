@@ -32,11 +32,11 @@ if [ ! -d "$dest_dir" ]; then
 
  echo " Destination directory: $dest_dir does not exists"
  exit 1
- 
+
 fi
 
-echo "Scanning Files older than $days days in $source_dir"
-files_to_archieve=$(find "$source_dir" -name "*.log" -type f -mtime +"$days")
+echo "Scanning files older than $days days in $source_dir"
+files_to_archive=$(find $source_dir -name "*.log" -type f -mtime +$days)
 
 if [ -z "$files_to_delete" ]; then 
 # -z VARIABLE EMPTY (if no file found older than $days)
