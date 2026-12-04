@@ -35,13 +35,40 @@ if [ ! -d "$dest_dir" ]; then
 fi
 
 echo "Scanning Files older than $days days in $source_dir"
-files_to_delete=$(find "$source_dir" -name "*.log" -type f -mtime +"$days")
+files_to_archieved=$(find "$source_dir" -name "*.log" -type f -mtime +"$days")
 
 if [ -z "$files_to_delete" ]; then 
 # -z VARIABLE EMPTY (if no file found older than $days)
 
-echo "No log files found older than $days"
-exit 0
-#if files not there or there as it is success.. so exiting 0
+    echo "No log files found older than $days"
+    exit 0
+# if files not there or there as it is success.. so exiting 0
 
 fi
+
+timestamp=$(date +%Y-%m-%d-%H-%M-%S)
+
+file_name="$dest_dir/log-$timestamp.tar.gz"
+
+tar -czf $file_name $files_to_archieve
+
+if [ $? -ne 0 ]; then
+
+    echo "Logs archieved is failed"
+    exit 1
+
+else
+
+    echo "Logs are archieved : $file_name"
+
+while IFS= read -r line
+do 
+
+    echo "File is going to be deleted: $line"
+    rm -f $line
+    echo "File deleted: $line"
+
+done <<< "$files_to_delete"
+
+# < - for files input
+# <<< - variable as input
