@@ -51,7 +51,7 @@ timestamp=$(date +%Y-%m-%d-%H-%M-%S)
 
 file_name="$dest_dir/log-$timestamp.tar.gz"
 
-tar -czf "$file_name" "$files_to_archieve"
+tar -czf "$file_name" $files_to_archieve
 
 if [ $? -ne 0 ]; then
 
