@@ -30,6 +30,6 @@ fi
 
 if [ ! -d "$dest_dir" ]; then
 
- echo " Source directory: $dest_dir does not exists"
+ echo " Destination directory: $dest_dir does not exists"
 
 fi
