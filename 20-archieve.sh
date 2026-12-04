@@ -10,7 +10,7 @@ usage(){
     exit 1
 }
 
-if [ -z "$source_dir"] || [ -z "$dest_dir" ]; then
+if [ -z "$source_dir" ] || [ -z "$dest_dir" ]; then
 
 # -z is to check variable empty or not (arg passed or not) if empty then its true
 # || it means or. If any one expression is true overall will be true
