@@ -70,5 +70,7 @@ do
 
 done <<< "$files_to_delete"
 
+fi
+
 # < - for files input
 # <<< - variable as input
