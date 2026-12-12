@@ -47,31 +47,31 @@ if [ -z "$files_to_archieve" ]; then
 
 fi
 
-timestamp=$(date +%Y-%m-%d-%H-%M-%S)
+# timestamp=$(date +%Y-%m-%d-%H-%M-%S)
 
-file_name="$dest_dir/log-$timestamp.tar.gz"
+# file_name="$dest_dir/log-$timestamp.tar.gz"
 
-tar -czf "$file_name" $files_to_archieve
+# tar -czf "$file_name" $files_to_archieve
 
-if [ $? -ne 0 ]; then
+# if [ $? -ne 0 ]; then
 
-    echo "Logs archieved is failed"
-    exit 1
+#     echo "Logs archieved is failed"
+#     exit 1
 
-else
+# else
 
-    echo "Logs are archieved : $file_name"
+#     echo "Logs are archieved : $file_name"
 
-while IFS= read -r line
-do 
+# while IFS= read -r line
+# do 
 
-    echo "File is going to be deleted: $line"
-    rm -f $line
-    echo "File deleted: $line"
+#     echo "File is going to be deleted: $line"
+#     rm -f $line
+#     echo "File deleted: $line"
 
-done <<< "$files_to_archieve"
+# done <<< "$files_to_archieve"
 
-fi
+# fi
 
-# < - for files input
-# <<< - variable as input
+# # < - for files input
+# # <<< - variable as input
