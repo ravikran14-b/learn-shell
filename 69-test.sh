@@ -24,14 +24,14 @@ if [ -z "$source_dir" ] || [ -z "$dest_dir" ]; then
 fi
 
 # Check whether dir exists or not
-if [ -d "$source_dir" ]; then
+if [ ! -d "$source_dir" ]; then
 
     echo "Source dir is empty"
     exit 1
 
 fi
 
-if [ -d "$dest_dir" ]; then
+if [ ! -d "$dest_dir" ]; then
 
     echo "destination dir is empty"
     exit 1
