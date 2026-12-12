@@ -47,14 +47,13 @@ file_to_archieve=$(find $source_dir -name "*.log" -type f -mtime +$days)
 if [ -z "$file_to_archieve" ]; then
 echo "No log file found older than 14 days"
 exit 0
-fi 
-
-
-
-
-
+fi
 
 # compress the files and place it in dest_dir
 
+timestamp=$(date +T%-%m-%d-%H-%M-%S)
+file_name=$($dest_dir/log-$timestamp.tar.gz)
+
+tar -czf $file_name $file_to_archieve
 
 
